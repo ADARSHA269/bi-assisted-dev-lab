@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Python Code Explainer</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">A friendly guide to Python</p>
+      <h1>Understand your code,<br><span>one line at a time.</span></h1>
+      <p class="intro">Paste a Python snippet and get a plain-English walkthrough of what it does.</p>
+    </header>
+
+    <section class="workspace" aria-label="Code explainer">
+      <form id="explain-form" class="editor-card">
+        <div class="card-heading">
+          <div>
+            <label for="code-input">Your Python code</label>
+            <p>Paste a snippet below. Your code stays on this computer.</p>
+          </div>
+          <span class="language-tag">PYTHON</span>
+        </div>
+        <textarea id="code-input" name="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code" required>def greet(name):
+    message = "Hello, " + name
+    print(message)
+
+greet("world")</textarea>
+        <div class="form-footer">
+          <span class="privacy-note">Offline analysis · no API key needed</span>
+          <button id="explain-button" type="submit">
+            <span>Explain Code</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </form>
+
+      <section id="results" class="results-card" aria-live="polite" aria-busy="false">
+        <div class="empty-state" id="empty-state">
+          <span class="empty-icon" aria-hidden="true">✳</span>
+          <h2>Your explanation will appear here</h2>
+          <p>We’ll walk through the program’s purpose, each line, and its key functions and variables.</p>
+        </div>
+        <div id="error-message" class="error-message" role="alert" hidden></div>
+        <div id="explanation-content" hidden>
+          <div class="result-heading">
+            <p class="eyebrow">THE BIG PICTURE</p>
+            <h2>What this program does</h2>
+            <p id="purpose" class="purpose"></p>
+          </div>
+          <section class="result-section">
+            <h2>Line-by-line</h2>
+            <ol id="line-list" class="line-list"></ol>
+          </section>
+          <div class="details-grid">
+            <section id="functions-section" class="result-section" hidden>
+              <h2>Functions</h2>
+              <ul id="function-list" class="detail-list"></ul>
+            </section>
+            <section id="variables-section" class="result-section" hidden>
+              <h2>Key variables</h2>
+              <ul id="variable-list" class="detail-list"></ul>
+            </section>
+          </div>
+        </div>
+        <p class="disclaimer">This is a simple, rule-based explanation. Always check that it matches the code.</p>
+      </section>
+    </section>
+    <footer>Made for curious minds. No code is run or sent to an AI service.</footer>
+  </main>
+</body>
+</html>

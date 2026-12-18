@@ -15,7 +15,12 @@ day1/
     FACILITATOR.md          Facilitation notes
     project/                Starter project
     solution/               Completed solution
+  code-explainer/           Local Python code explainer web app
 ```
 
 ## Requirements
 Python 3.9 or newer. No extra packages for the relay project.
+
+## Python Code Explainer
+
+Run the local explainer with `cd day1\code-explainer` followed by `python app.py`, then open `http://127.0.0.1:8000`. See [day1/code-explainer/README.md](day1/code-explainer/README.md) for details.
